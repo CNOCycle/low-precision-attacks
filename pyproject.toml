@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lowprec"
+version = "0.1.0"
+description = "Low-precision adversarial attacks and their corrections: ST, ST-K and DW"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+# PyTorch and torchvision are not listed: install the build that matches your CUDA version from pytorch.org first.
+# RobustBench brings the model zoo, the data loaders and upstream AutoAttack.
+dependencies = [
+    "numpy",
+    "robustbench @ git+https://github.com/RobustBench/robustbench.git@78fcc9e48a07a861268f295a777b975f25155964",
+]
+
+[project.scripts]
+lowprec = "lowprec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

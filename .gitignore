@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Script outputs (default OUT, MODEL_DIR and DATA_DIR)
+/results/
+/models/
+/data/
